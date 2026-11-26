@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Home, User, Mail, Github, Linkedin, Code, Award, ExternalLink } from 'lucide-react';
+import { Home, User, Briefcase, Code, Layers, Award, Mail, Github, Linkedin, ExternalLink } from 'lucide-react';
 
 // Components
 import Aurora from '../components/reactbits/Aurora';
@@ -30,22 +30,37 @@ const FadeIn = React.memo(({ children, delay = 0, className = "" }: { children: 
 
 FadeIn.displayName = 'FadeIn';
 
+const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+};
+
 const Portfolio = () => {
     const dockItems = [
-        { icon: <Home size={20} />, label: 'Home', onClick: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
-        { icon: <User size={20} />, label: 'About', onClick: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
-        { icon: <Award size={20} />, label: 'Certifications', onClick: () => document.getElementById('certifications')?.scrollIntoView({ behavior: 'smooth' }) },
-        { icon: <Code size={20} />, label: 'Projects', onClick: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
-        { icon: <Mail size={20} />, label: 'Contact', onClick: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
+        { icon: <Home size={20} aria-hidden="true" />, label: 'Home', onClick: () => scrollToSection('home') },
+        { icon: <User size={20} aria-hidden="true" />, label: 'About', onClick: () => scrollToSection('about') },
+        { icon: <Briefcase size={20} aria-hidden="true" />, label: 'Experience', onClick: () => scrollToSection('experience') },
+        { icon: <Code size={20} aria-hidden="true" />, label: 'Projects', onClick: () => scrollToSection('projects') },
+        { icon: <Layers size={20} aria-hidden="true" />, label: 'Skills', onClick: () => scrollToSection('skills') },
+        { icon: <Award size={20} aria-hidden="true" />, label: 'Certifications', onClick: () => scrollToSection('certifications') },
+        { icon: <Mail size={20} aria-hidden="true" />, label: 'Contact', onClick: () => scrollToSection('contact') },
     ];
 
-    const { hero, about, certifications, projects, contact } = portfolioData;
+    const { hero, about, experience, projects, skills, certifications, contact } = portfolioData;
 
     const [isNavVisible, setIsNavVisible] = useState(true);
-    const [selectedCertImage, setSelectedCertImage] = useState<string | null>(null);
+    const [selectedCert, setSelectedCert] = useState<{ image: string; title: string } | null>(null);
+
+    const isMobileOrTablet =
+        typeof navigator !== 'undefined' &&
+        (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Tablet/i.test(navigator.userAgent) ||
+            (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
+
+    const emailHref = isMobileOrTablet
+        ? `mailto:${contact.email}`
+        : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}`;
 
     useEffect(() => {
-        let timeoutId: NodeJS.Timeout;
+        let timeoutId: ReturnType<typeof setTimeout>;
 
         const handleScroll = () => {
             setIsNavVisible(false);
@@ -107,9 +122,8 @@ const Portfolio = () => {
                         />
                     </div>
                 </div>
-
-
             </section>
+
             {/* About Section */}
             <section id="about" className="relative py-32 px-6 md:px-12 max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
@@ -134,62 +148,68 @@ const Portfolio = () => {
                         <h2 className="text-4xl md:text-5xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">
                             {about.title.line1} <span className="text-cyan-400">{about.title.line2}</span>
                         </h2>
-                        <p className="text-lg text-gray-400 leading-relaxed mb-8">
+                        <p className={`text-lg text-gray-400 leading-relaxed ${about.stats.length > 0 ? 'mb-8' : ''}`}>
                             {about.description}
                         </p>
 
-                        <div className="grid grid-cols-2 gap-6">
-                            {about.stats.map((stat, index) => (
-                                <div key={index} className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
-                                    <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
-                                    <div className="text-sm text-gray-500 uppercase tracking-wider">{stat.label}</div>
-                                </div>
-                            ))}
-                        </div>
+                        {about.stats.length > 0 && (
+                            <div className="grid grid-cols-2 gap-6">
+                                {about.stats.map((stat, index) => (
+                                    <div key={index} className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+                                        <div className="text-3xl font-bold text-white mb-1">{stat.value}</div>
+                                        <div className="text-sm text-gray-500 uppercase tracking-wider">{stat.label}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                     </FadeIn>
                 </div>
             </section>
-            {/* Certifications Section */}
-            <section id="certifications" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-[128px] -z-10" />
+
+            {/* Experience Section */}
+            <section id="experience" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative">
+                <div className="absolute top-12 right-0 w-96 h-96 bg-cyan-600/15 rounded-full blur-[128px] -z-10" />
 
                 <FadeIn>
-                    <div className="flex items-end justify-between mb-16">
-                        <div>
-                            <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">Certifications</h2>
-                            <div className="h-1 w-20 bg-cyan-500 rounded-full" />
-                        </div>
-
+                    <div className="mb-16">
+                        <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">Experience</h2>
+                        <div className="h-1 w-20 bg-cyan-500 rounded-full" />
                     </div>
                 </FadeIn>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {certifications.map((cert, index) => (
-                        <FadeIn key={index} delay={index * 0.1}>
+                <div className="space-y-6">
+                    {experience.map((item, index) => (
+                        <FadeIn key={index} delay={index * 0.15}>
                             <SpotlightCard
-                                className="h-full bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 hover:border-cyan-500/50 transition-colors group cursor-pointer"
-                                onClick={() => setSelectedCertImage(cert.image)}
+                                spotlightRadius="300px"
+                                className="bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 hover:border-cyan-500/50 transition-colors group"
                             >
-                                <div className="flex justify-between items-start mb-4">
-                                    <Award className="text-cyan-400 group-hover:scale-110 transition-transform" size={32} />
-                                    <span className="text-xs font-mono text-gray-500 border border-white/10 px-2 py-1 rounded-full">{cert.year}</span>
+                                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                                    <div className="flex items-start gap-4">
+                                        <div className="p-3 bg-white/10 rounded-xl text-cyan-400 group-hover:bg-cyan-500 group-hover:text-black transition-colors shrink-0">
+                                            <Briefcase size={22} aria-hidden="true" />
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white">{item.role}</h3>
+                                            <p className="text-cyan-300 font-medium mt-1">{item.company}</p>
+                                        </div>
+                                    </div>
+                                    <span className="text-xs font-mono text-gray-400 border border-white/10 px-3 py-1 rounded-full w-fit shrink-0">
+                                        {item.period}
+                                    </span>
                                 </div>
-                                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">{cert.title}</h3>
-                                <p className="text-sm text-gray-400 mb-4">{cert.issuer}</p>
-                                <div className="inline-flex items-center text-xs text-white/50 group-hover:text-white transition-colors gap-1">
-                                    View Certificate <ExternalLink size={12} />
-                                </div>
+
+                                <ul className="space-y-2.5 text-gray-400 leading-relaxed pl-4 sm:pl-16 list-disc marker:text-cyan-400">
+                                    {item.points.map((point, pointIndex) => (
+                                        <li key={pointIndex}>{point}</li>
+                                    ))}
+                                </ul>
                             </SpotlightCard>
                         </FadeIn>
                     ))}
                 </div>
-
-                <ImageModal
-                    isOpen={!!selectedCertImage}
-                    onClose={() => setSelectedCertImage(null)}
-                    imageSrc={selectedCertImage}
-                />
             </section>
+
             {/* Projects Section */}
             <section id="projects" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative">
                 <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-600/20 rounded-full blur-[128px] -z-10" />
@@ -202,18 +222,27 @@ const Portfolio = () => {
                 </FadeIn>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {projects.map((project, index) => (
-                        <FadeIn key={index} delay={index * 0.2}>
-                            <SpotlightCard spotlightRadius="300px" className="h-full bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 hover:border-cyan-500/50 transition-colors group cursor-pointer">
+                    {projects.map((project, index) => {
+                        const hasLink = Boolean(project.link.trim());
+                        const cardContent = (
+                            <SpotlightCard
+                                spotlightRadius="300px"
+                                className={`h-full flex flex-col bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-8 hover:border-cyan-500/50 transition-colors group ${hasLink ? 'cursor-pointer' : ''}`}
+                            >
                                 <div className="flex justify-between items-start mb-6">
                                     <div className="p-3 bg-white/10 rounded-xl text-white group-hover:bg-cyan-500 group-hover:text-black transition-colors">
-                                        <Code size={24} />
+                                        <Code size={24} aria-hidden="true" />
                                     </div>
-                                    {project.link && (
-                                        <a href={project.link} target="_blank" rel="noopener noreferrer">
-                                            <ExternalLink className="text-gray-500 hover:text-white transition-colors cursor-pointer" size={24} />
-                                        </a>
-                                    )}
+                                    <div className="flex items-center gap-3">
+                                        {'status' in project && project.status && (
+                                            <span className="px-3 py-1 text-xs font-medium text-purple-300 bg-purple-900/30 border border-purple-500/30 rounded-full">
+                                                {project.status}
+                                            </span>
+                                        )}
+                                        {hasLink && (
+                                            <ExternalLink className="text-gray-400 group-hover:text-white transition-colors" size={24} aria-hidden="true" />
+                                        )}
+                                    </div>
                                 </div>
 
                                 <h3 className="text-3xl font-bold text-white mb-4">{project.title}</h3>
@@ -227,10 +256,115 @@ const Portfolio = () => {
                                     ))}
                                 </div>
                             </SpotlightCard>
+                        );
+
+                        return (
+                            <FadeIn key={index} delay={index * 0.15} className="h-full">
+                                {hasLink ? (
+                                    <a
+                                        href={project.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${project.title} (opens in a new tab)`}
+                                        className="block h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                                    >
+                                        {cardContent}
+                                    </a>
+                                ) : (
+                                    cardContent
+                                )}
+                            </FadeIn>
+                        );
+                    })}
+                </div>
+            </section>
+
+            {/* Skills Section */}
+            <section id="skills" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative">
+                <div className="absolute top-1/2 left-0 w-80 h-80 bg-purple-600/15 rounded-full blur-[128px] -z-10" />
+
+                <FadeIn>
+                    <div className="mb-16">
+                        <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">Skills</h2>
+                        <div className="h-1 w-20 bg-cyan-500 rounded-full" />
+                    </div>
+                </FadeIn>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {skills.map((category, index) => (
+                        <FadeIn key={index} delay={index * 0.1} className="h-full">
+                            <SpotlightCard
+                                spotlightRadius="260px"
+                                className="h-full bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 hover:border-cyan-500/50 transition-colors"
+                            >
+                                <h3 className="text-xl font-bold text-white mb-4">{category.group}</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {category.items.map((skill, skillIndex) => (
+                                        <span
+                                            key={skillIndex}
+                                            className="px-3 py-1.5 text-sm font-medium text-cyan-300 bg-cyan-900/30 border border-cyan-500/30 rounded-full"
+                                        >
+                                            {skill}
+                                        </span>
+                                    ))}
+                                </div>
+                            </SpotlightCard>
                         </FadeIn>
                     ))}
                 </div>
             </section>
+
+            {/* Certifications Section */}
+            <section id="certifications" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/20 rounded-full blur-[128px] -z-10" />
+
+                <FadeIn>
+                    <div className="flex items-end justify-between mb-16">
+                        <div>
+                            <h2 className="text-4xl md:text-6xl font-bold text-white mb-4">Certifications</h2>
+                            <div className="h-1 w-20 bg-cyan-500 rounded-full" />
+                        </div>
+                    </div>
+                </FadeIn>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {certifications.map((cert, index) => (
+                        <FadeIn key={index} delay={index * 0.1} className="h-full">
+                            <SpotlightCard
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`View certificate: ${cert.title}`}
+                                className="h-full bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 hover:border-cyan-500/50 transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                                onClick={() => setSelectedCert({ image: cert.image, title: cert.title })}
+                                onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedCert({ image: cert.image, title: cert.title });
+                                    }
+                                }}
+                            >
+                                <div className="flex justify-between items-start mb-4">
+                                    <Award className="text-cyan-400 group-hover:scale-110 transition-transform" size={32} aria-hidden="true" />
+                                    <span className="text-xs font-mono text-gray-500 border border-white/10 px-2 py-1 rounded-full">{cert.year}</span>
+                                </div>
+                                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">{cert.title}</h3>
+                                <p className="text-sm text-gray-400 mb-4">{cert.issuer}</p>
+                                <div className="inline-flex items-center text-xs text-white/50 group-hover:text-white transition-colors gap-1">
+                                    View Certificate <ExternalLink size={12} aria-hidden="true" />
+                                </div>
+                            </SpotlightCard>
+                        </FadeIn>
+                    ))}
+                </div>
+
+                <ImageModal
+                    isOpen={!!selectedCert}
+                    onClose={() => setSelectedCert(null)}
+                    imageSrc={selectedCert?.image ?? null}
+                    altText={selectedCert ? `${selectedCert.title} certificate` : "Certificate"}
+                />
+            </section>
+
             {/* Contact Section */}
             <section id="contact" className="pt-32 pb-10 px-6 md:px-12 max-w-3xl mx-auto text-center relative overflow-hidden">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-600/20 rounded-full blur-[128px] -z-10" />
@@ -242,20 +376,31 @@ const Portfolio = () => {
                         </p>
 
                         <div className="flex justify-center gap-6 mb-12">
-                            <a href={contact.socials.github} className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10">
-                                <Github size={24} />
-                            </a>
-                            <a href={contact.socials.linkedin} className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10">
-                                <Linkedin size={24} />
-                            </a>
                             <a
-                                href={contact.socials.email}
+                                href={contact.socials.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10 relative z-20"
-                                onClick={(e) => e.stopPropagation()}
+                                aria-label="GitHub profile"
+                                className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                             >
-                                <Mail size={24} />
+                                <Github size={24} aria-hidden="true" />
+                            </a>
+                            <a
+                                href={contact.socials.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn profile"
+                                className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                            >
+                                <Linkedin size={24} aria-hidden="true" />
+                            </a>
+                            <a
+                                href={emailHref}
+                                {...(!isMobileOrTablet ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                                aria-label="Send email"
+                                className="p-4 rounded-full bg-white/5 hover:bg-white/20 text-white transition-all hover:scale-110 border border-white/10 relative z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                            >
+                                <Mail size={24} aria-hidden="true" />
                             </a>
                         </div>
 
@@ -268,8 +413,9 @@ const Portfolio = () => {
                     </SpotlightCard>
                 </FadeIn>
             </section>
+
             {/* Dock Navigation */}
-            <div className={`fixed bottom-2 left-1/2 transform -translate-x-1/2 z-50 transition-transform duration-300 ${(isNavVisible && !selectedCertImage) ? 'translate-y-0' : 'translate-y-[200%]'}`}>
+            <div className={`fixed bottom-2 left-1/2 transform -translate-x-1/2 z-50 transition-transform duration-300 ${(isNavVisible && !selectedCert) ? 'translate-y-0' : 'translate-y-[200%]'}`}>
                 <Dock
                     items={dockItems}
                     panelHeight={60}

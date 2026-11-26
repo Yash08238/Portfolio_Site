@@ -10,21 +10,16 @@ export const portfolioData = {
     hero: {
         firstName: "YASH",
         lastName: "CHAUHAN",
-        role: "Student & Developer",
+        role: "Full-Stack Developer",
     },
     about: {
         title: {
             line1: "My Professional",
             line2: "Journey"
         },
-        description: "I'm a passionate developer focused on building immersive web experiences. With a keen eye for design and a love for clean code, I transform ideas into interactive reality. My journey is driven by curiosity and the constant pursuit of innovation.",
+        description: "I'm a B.Tech Computer Science student at Parul University and a full-stack developer working with React, Next.js, Node.js and PostgreSQL. I have interned as a software engineer, building front-end modules for an ERP system, and I enjoy turning real workflows into clear, usable web apps.",
         profileImage: profileImg,
-        stats: [
-            { label: "Hackathons", value: "3" },
-            { label: "Projects", value: "2" },
-            { label: "Certifications", value: "4" },
-            { label: "Commits", value: "100+" }
-        ]
+        stats: [] as { label: string; value: string }[]
     },
     certifications: [
         { title: "Solutions Architecture Job Simulation", issuer: "Forage", year: "2026", link: "#", image: cert1 },
@@ -32,7 +27,46 @@ export const portfolioData = {
         { title: "Ideathon 2K23 - 1st Rank", issuer: "Silver Oak University", year: "2023", link: "#", image: cert3 },
         { title: "Node (Basic)", issuer: "HackerRank", year: "2026", link: "#", image: cert4 }
     ],
+    skills: [
+        { group: "Languages", items: ["Java", "JavaScript", "Python", "TypeScript"] },
+        { group: "Frontend", items: ["React.js", "Next.js", "HTML5", "CSS3", "Tailwind CSS"] },
+        { group: "Backend & Database", items: ["Node.js", "Express.js", "MongoDB", "PostgreSQL", "Supabase"] },
+        { group: "Tools & Concepts", items: ["Git/GitHub", "REST API Design", "DSA", "OOP", "DBMS", "Operating Systems"] }
+    ],
+    experience: [
+        {
+            role: "Software Engineer Intern",
+            company: "The One Technologies",
+            period: "Dec 2023 – Apr 2024",
+            points: [
+                "Built Inventory, Sales, Bills, Dashboard, Profile and Notification modules for an ERP system in React.js.",
+                "Worked with backend teams to integrate APIs, using Git/GitHub for collaboration."
+            ]
+        },
+        {
+            role: "Software Engineering Intern",
+            company: "Ignite Incubation Center",
+            period: "Jun 2023",
+            points: [
+                "Designed and prototyped a Smart Campus Navigation app (Flutter, Dart, Figma) in a team of 5.",
+                "Presented it at Ideathon 2K23, where the team won 1st place."
+            ]
+        }
+    ],
     projects: [
+        {
+            title: "College ERP",
+            description: "Full-stack system for admissions, course enrollment, academic records and fees, with role-based access, attendance tracking and timetable conflict checks.",
+            tech: "Java • Spring Boot • React.js • TypeScript • PostgreSQL",
+            link: ""
+        },
+        {
+            title: "Cognify",
+            status: "In Progress",
+            description: "An AI-powered learning and career platform I'm currently building, with planned features including AI tutoring, quiz generation, flashcards, career roadmaps, resume analysis and progress analytics.",
+            tech: "Next.js • TypeScript • Tailwind CSS • Supabase • PostgreSQL",
+            link: ""
+        },
         {
             title: "StockFlow ERP",
             description: "A modern, full-featured inventory management system with POS, analytics, and user management.",
