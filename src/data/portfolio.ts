@@ -3,6 +3,10 @@ import cert2 from '../assets/certificates/cert2.jpg';
 
 import cert3 from '../assets/certificates/cert3.jpg';
 import cert4 from '../assets/certificates/cert4.jpg';
+import cert5 from '../assets/certificates/cert5.jpg';
+import cert6 from '../assets/certificates/cert6.jpg';
+import cert7 from '../assets/certificates/cert7.jpg';
+import cert8 from '../assets/certificates/cert8.jpg';
 import profileImg from '../assets/profile.jpg';
 
 
@@ -25,7 +29,11 @@ export const portfolioData = {
         { title: "Solutions Architecture Job Simulation", issuer: "Forage", year: "2026", link: "#", image: cert1 },
         { title: "Frontend Developer (React)", issuer: "HackerRank", year: "2026", link: "#", image: cert2 },
         { title: "Ideathon 2K23 - 1st Rank", issuer: "Silver Oak University", year: "2023", link: "#", image: cert3 },
-        { title: "Node (Basic)", issuer: "HackerRank", year: "2026", link: "#", image: cert4 }
+        { title: "Node (Basic)", issuer: "HackerRank", year: "2026", link: "#", image: cert4 },
+        { title: "Smart Coder (Bronze Certified)", issuer: "Smart Interviews", year: "2025", link: "#", image: cert5 },
+        { title: "Internship Completion - Smart Campus Navigation", issuer: "Silver Oak University (IGNITE)", year: "2023", link: "#", image: cert6 },
+        { title: "Certificate in Python", issuer: "C-DAC (PACE)", year: "2023", link: "#", image: cert7 },
+        { title: "Diploma in Multilingual Computer Programming", issuer: "C-DAC (PACE)", year: "2023", link: "#", image: cert8 }
     ],
     skills: [
         { group: "Languages", items: ["Java", "JavaScript", "Python", "TypeScript"] },
@@ -58,7 +66,7 @@ export const portfolioData = {
             title: "College ERP",
             description: "Full-stack system for admissions, course enrollment, academic records and fees, with role-based access, attendance tracking and timetable conflict checks.",
             tech: "Java • Spring Boot • React.js • TypeScript • PostgreSQL",
-            link: ""
+            link: "https://github.com/Yash08238/college-erp"
         },
         {
             title: "Cognify",

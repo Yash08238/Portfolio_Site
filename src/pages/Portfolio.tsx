@@ -334,7 +334,7 @@ const Portfolio = () => {
                                 role="button"
                                 tabIndex={0}
                                 aria-label={`View certificate: ${cert.title}`}
-                                className="h-full bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 hover:border-cyan-500/50 transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                                className="h-full flex flex-col bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 hover:border-cyan-500/50 transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                                 onClick={() => setSelectedCert({ image: cert.image, title: cert.title })}
                                 onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
                                     if (e.key === 'Enter' || e.key === ' ') {
@@ -349,7 +349,7 @@ const Portfolio = () => {
                                 </div>
                                 <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">{cert.title}</h3>
                                 <p className="text-sm text-gray-400 mb-4">{cert.issuer}</p>
-                                <div className="inline-flex items-center text-xs text-white/50 group-hover:text-white transition-colors gap-1">
+                                <div className="mt-auto inline-flex items-center text-xs text-white/50 group-hover:text-white transition-colors gap-1">
                                     View Certificate <ExternalLink size={12} aria-hidden="true" />
                                 </div>
                             </SpotlightCard>
